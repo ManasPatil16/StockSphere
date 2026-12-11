@@ -1,102 +1,40 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
-
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Inventory Management System</title>
-
-    <link rel="stylesheet" href="/style.css">
-
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StockSphere | Dashboard</title><link rel="stylesheet" th:href="@{/style.css}">
 </head>
-
 <body>
-
-<!-- Navigation -->
-
 <nav>
-
-    <h2>Inventory System</h2>
-
+    <a class="brand" th:href="@{/}">
+        <span class="brand-mark">S</span>
+        <span><span class="brand-name">StockSphere</span><span class="brand-tag">Inventory workspace</span></span>
+    </a>
     <ul>
-
-        <li><a th:href="@{/}">Home</a></li>
-
-        <li><a th:href="@{/add}">Add Product</a></li>
-
-        <li><a th:href="@{/products}">Products</a></li>
-
+        <li><a class="nav-link active" th:href="@{/}">Home</a></li><li><a class="nav-link " th:href="@{/products}">Products</a></li><li><a class="nav-link " th:href="@{/add}">Add Product</a></li>
     </ul>
-
 </nav>
-
-<!-- Main Container -->
-
-<div class="container">
-
-    <h1>Inventory Management Dashboard</h1>
-
-    <p style="text-align:center; margin-bottom:30px;">
-        Manage your inventory easily by adding, updating,
-        searching and deleting products.
-    </p>
-
-    <!-- Dashboard Cards -->
-
-    <div class="dashboard">
-
-        <!-- Total Products -->
-        <div class="card">
-            <h3>Total Products</h3>
-            <div class="card-value" th:text="${totalProducts}"></div>
-            <p>Products Available</p>
-        </div>
-
-        <!-- Manage Stock -->
-        <div class="card">
-            <h3>Manage Stock</h3>
-            <div class="card-value" th:text="${totalStock}"></div>
-            <p>Total Items in Inventory</p>
-        </div>
-
-        <!-- Suppliers -->
-        <div class="card">
-            <h3>Suppliers</h3>
-            <div class="card-value" th:text="${supplierCount}"></div>
-            <p>Registered Suppliers</p>
-        </div>
-
+<main class="page">
+    <div class="page-heading">
+        <div><div class="eyebrow">Overview / Dashboard</div><h1>Inventory at a glance</h1>
+            <p class="subtitle">Welcome to StockSphere. Monitor products, stock levels and suppliers from one place.</p></div>
+        <a class="btn" th:href="@{/add}">＋ Add new product</a>
     </div>
-
-
-    <!-- Quick Actions -->
-
-    <h2>Quick Actions</h2>
-
-    <div style="display:flex; gap:20px; justify-content:center; flex-wrap:wrap;">
-
-        <a th:href="@{/add}" class="btn btn-success">
-            ➕ Add Product
-        </a>
-
-        <a th:href="@{/products}" class="btn">
-            📋 View Products
-        </a>
-
-    </div>
-
-</div>
-
-<!-- Footer -->
-
-<footer>
-
-    © 2026 Inventory Management System |
-    Developed using Spring Boot + Thymeleaf
-
-</footer>
-
-</body>
-
-</html>
+    <section class="dashboard">
+        <article class="panel stat-card"><div class="stat-top"><span class="stat-label">Total products</span><span class="stat-icon">▦</span></div>
+            <div class="stat-value" th:text="${totalProducts}">0</div><p class="stat-note">Products registered in your inventory</p></article>
+        <article class="panel stat-card"><div class="stat-top"><span class="stat-label">Total stock</span><span class="stat-icon">📦</span></div>
+            <div class="stat-value" th:text="${totalStock}">0</div><p class="stat-note">Units currently recorded</p></article>
+        <article class="panel stat-card"><div class="stat-top"><span class="stat-label">Suppliers</span><span class="stat-icon">♙</span></div>
+            <div class="stat-value" th:text="${supplierCount}">0</div><p class="stat-note">Registered product suppliers</p></article>
+    </section>
+    <section class="panel actions-panel">
+        <h2 class="section-title">Quick actions</h2><p class="section-note">Choose what you would like to do next.</p>
+        <div class="action-grid">
+            <a class="action-link" th:href="@{/add}"><span class="action-icon">＋</span><span><strong>Add a product</strong><small>Register a new item and its details</small></span></a>
+            <a class="action-link" th:href="@{/products}"><span class="action-icon">☷</span><span><strong>View all products</strong><small>Search, update or remove inventory items</small></span></a>
+        </div>
+    </section>
+</main>
+<footer><strong>StockSphere</strong> · Inventory &amp; Supplier Management</footer>
+</body></html>
