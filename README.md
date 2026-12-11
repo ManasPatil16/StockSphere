@@ -1,4 +1,4 @@
-# Inventory Management System
+# StockSphere – Inventory & Supplier Management System
 
 A full-stack inventory management web application built using **Spring Boot**, **Spring MVC**, and **Thymeleaf**, backed by **MySQL** and **Spring Data JPA**. The app supports complete CRUD operations, keyword-based product search, and a real-time dashboard for tracking stock levels and supplier counts — built following a clean **Controller-Service-Repository** architecture with entity-level validation.
 
